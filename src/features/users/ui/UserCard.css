@@ -1,0 +1,91 @@
+.user-card {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.user-card__header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.user-card__image {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.user-card__intro h2,
+.user-card__intro p,
+.user-card__intro a,
+.user-card__body p {
+  margin: 0;
+}
+
+.user-card__intro,
+.user-card__body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.user-card__intro h2 {
+  font-size: clamp(1.4rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.user-card__email,
+.user-card__meta {
+  color: #64748b;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.user-card__email:hover {
+  color: #3559e0;
+}
+
+.user-card__eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #3559e0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.user-card__body {
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.user-card__role {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .user-card {
+    padding: 18px;
+  }
+
+  .user-card__header {
+    flex-direction: column;
+  }
+}

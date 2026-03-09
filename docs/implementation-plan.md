@@ -1,11 +1,13 @@
 # Users Catalog Plan
 
 ## Scope
+
 - Build a React + TypeScript user catalog with search and pagination.
 - Use `DummyJSON` users API through `VITE_API_URL`.
 - Keep files small: hard limit `100`, target about `50` lines.
 
 ## Folder Direction
+
 - `src/app` for app composition
 - `src/features/users/api` for requests
 - `src/features/users/model` for types and query helpers
@@ -14,6 +16,7 @@
 - `src/shared/lib` for tiny reusable helpers only
 
 ## Phases
+
 1. Replace Vite starter app with project shell.
 2. Create feature-oriented folders.
 3. Add user, response, and query types.
@@ -29,7 +32,12 @@
 13. Run lint/build and trim oversized files.
 
 ## Current Status
+
 - Phase 1: completed
 - Phase 2: completed
 - Phase 3: completed
-- Phase 4: next
+- Phase 4: completed
+- Phase 5: completed
+- Phase 6: completed
+- Phase 7: completed
+- Phase 8: next

@@ -1,7 +1,7 @@
-import { UsersCatalogPage } from "./features/users/ui/UsersCatalogPage";
+import { UsersCatalogPage } from './features/users/ui/UsersCatalogPage'
 
 function App() {
-  return <UsersCatalogPage />;
+  return <UsersCatalogPage />
 }
 
-export default App;
+export default App

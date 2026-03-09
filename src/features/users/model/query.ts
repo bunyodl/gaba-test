@@ -1,3 +1,5 @@
+import type { UsersResponse } from './user'
+
 export interface UsersQuery {
   limit: number
   skip: number
@@ -18,4 +20,14 @@ export const DEFAULT_USERS_QUERY: UsersQuery = {
 
 export function getPageFromSkip(skip: number, limit: number) {
   return Math.floor(skip / limit) + 1
+}
+
+export function getPaginationState(
+  response: Pick<UsersResponse, 'skip' | 'limit' | 'total'>,
+): PaginationState {
+  return {
+    page: getPageFromSkip(response.skip, response.limit),
+    total: response.total,
+    limit: response.limit,
+  }
 }
