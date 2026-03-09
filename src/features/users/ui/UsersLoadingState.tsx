@@ -6,6 +6,9 @@ export function UsersLoadingState() {
       <div className="users-feedback__skeleton" />
       <div className="users-feedback__skeleton" />
       <div className="users-feedback__skeleton" />
+      <div className="users-feedback__skeleton" />
+      <div className="users-feedback__skeleton" />
+      <div className="users-feedback__skeleton" />
     </div>
   )
 }
