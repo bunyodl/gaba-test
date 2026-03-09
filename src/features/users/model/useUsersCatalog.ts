@@ -1,131 +1,88 @@
-import { useEffect, useState } from "react";
-import { loadUsers } from "../api/loadUsers";
-import {
-  DEFAULT_USERS_QUERY,
-  getPaginationState,
-  readUsersQuery,
-  writeUsersQuery,
-} from "./query";
-import type { UsersResponse } from "./user";
+import { useCallback, useEffect, useState } from 'react'
+import { loadUsers } from '../api/loadUsers'
+import { getPaginationState } from './query'
+import { useUsersQueryState } from './useUsersQueryState'
+import type { UsersResponse } from './user'
 
 interface UsersCatalogState {
-  error: string;
-  isLoading: boolean;
-  response: UsersResponse | null;
-}
-
-function getUrlQuery() {
-  if (typeof window === "undefined") {
-    return DEFAULT_USERS_QUERY;
-  }
-
-  return readUsersQuery(window.location.search);
-}
-
-function syncUrlQuery(search: string, page: number, replace = false) {
-  const url = new URL(window.location.href);
-  const nextSearch = writeUsersQuery({ page, search });
-
-  url.search = nextSearch;
-
-  if (replace) {
-    window.history.replaceState(null, "", url);
-    return;
-  }
-
-  window.history.pushState(null, "", url);
+  error: string
+  response: UsersResponse | null
 }
 
 export function useUsersCatalog() {
-  const [query, setQuery] = useState(getUrlQuery);
-  const [searchValue, setSearchValue] = useState(query.search);
+  const [isLoading, setIsLoading] = useState(true)
+  const [reloadKey, setReloadKey] = useState(0)
   const [state, setState] = useState<UsersCatalogState>({
-    error: "",
-    isLoading: true,
+    error: '',
     response: null,
-  });
+  })
+  const startLoading = useCallback(() => setIsLoading(true), [])
+  const {
+    clearSearch,
+    goToPage,
+    query,
+    replacePage,
+    searchValue,
+    setSearchValue,
+    submitSearch,
+  } = useUsersQueryState(startLoading)
 
   useEffect(() => {
-    const handlePopState = () => {
-      const nextQuery = getUrlQuery();
-
-      setQuery(nextQuery);
-      setSearchValue(nextQuery.search);
-    };
-
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
-
-  useEffect(() => {
-    const controller = new AbortController();
+    const controller = new AbortController()
 
     loadUsers(query, controller.signal)
       .then((response) => {
         if (controller.signal.aborted) {
-          return;
+          return
         }
 
-        const pagination = getPaginationState(response);
+        const pagination = getPaginationState(response)
 
         if (query.page > pagination.totalPages) {
-          syncUrlQuery(query.search, pagination.totalPages, true);
-          setQuery(getUrlQuery());
-          return;
+          replacePage(pagination.totalPages)
+          return
         }
 
         setState({
-          error: "",
-          isLoading: false,
+          error: '',
           response,
-        });
+        })
+        setIsLoading(false)
       })
       .catch((reason: unknown) => {
         if (controller.signal.aborted) {
-          return;
+          return
         }
 
         setState({
           error:
-            reason instanceof Error ? reason.message : "Failed to load users",
-          isLoading: false,
+            reason instanceof Error ? reason.message : 'Failed to load users',
           response: null,
-        });
-      });
+        })
+        setIsLoading(false)
+      })
 
-    return () => controller.abort();
-  }, [query]);
-
-  const submitSearch = () => {
-    syncUrlQuery(searchValue, DEFAULT_USERS_QUERY.page);
-    setQuery(getUrlQuery());
-  };
-
-  const clearSearch = () => {
-    syncUrlQuery("", DEFAULT_USERS_QUERY.page);
-    setSearchValue("");
-    setQuery(getUrlQuery());
-  };
-
-  const goToPage = (page: number) => {
-    syncUrlQuery(query.search, page);
-    setQuery(getUrlQuery());
-  };
+    return () => controller.abort()
+  }, [query, reloadKey, replacePage])
 
   return {
+    clearSearch,
     error: state.error,
-    isLoading: state.isLoading,
+    goToPage,
+    isLoading,
     pagination: getPaginationState({
       limit: state.response?.limit ?? query.limit,
       skip: state.response?.skip ?? 0,
       total: state.response?.total ?? 0,
     }),
     query,
+    reload: () => {
+      setIsLoading(true)
+      setReloadKey((value) => value + 1)
+    },
     searchValue,
     setSearchValue,
     submitSearch,
-    clearSearch,
-    goToPage,
     users: state.response?.users ?? [],
-  };
+  }
 }

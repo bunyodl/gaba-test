@@ -14,19 +14,6 @@
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
 }
 
-.users-page__status {
-  margin: 0;
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: #edf4ff;
-  color: #1e40af;
-}
-
-.users-page__status--error {
-  background: #fff1f2;
-  color: #be123c;
-}
-
 .users-grid {
   display: grid;
   gap: 18px;

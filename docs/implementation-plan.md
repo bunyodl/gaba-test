@@ -42,4 +42,6 @@
 - Phase 7: completed
 - Phase 8: completed
 - Phase 9: completed
-- Phase 10: next
+- Phase 10: completed
+- Phase 11: completed
+- Phase 12: next

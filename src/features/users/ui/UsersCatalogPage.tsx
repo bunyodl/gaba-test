@@ -1,10 +1,13 @@
-import "./UsersCatalogPage.css";
-import { useUsersCatalog } from "../model/useUsersCatalog";
-import { UsersCatalogHero } from "./UsersCatalogHero";
-import { UsersPagination } from "./UsersPagination";
-import { UsersCatalogSummary } from "./UsersCatalogSummary";
-import { UsersGrid } from "./UsersGrid";
-import { UsersSearchForm } from "./UsersSearchForm";
+import './UsersCatalogPage.css'
+import { useUsersCatalog } from '../model/useUsersCatalog'
+import { UsersCatalogHero } from './UsersCatalogHero'
+import { UsersEmptyState } from './UsersEmptyState'
+import { UsersErrorState } from './UsersErrorState'
+import { UsersLoadingState } from './UsersLoadingState'
+import { UsersPagination } from './UsersPagination'
+import { UsersCatalogSummary } from './UsersCatalogSummary'
+import { UsersGrid } from './UsersGrid'
+import { UsersSearchForm } from './UsersSearchForm'
 
 export function UsersCatalogPage() {
   const {
@@ -14,13 +17,14 @@ export function UsersCatalogPage() {
     isLoading,
     pagination,
     query,
+    reload,
     searchValue,
     setSearchValue,
     submitSearch,
     users,
-  } = useUsersCatalog();
+  } = useUsersCatalog()
 
-  const showEmpty = !isLoading && !error && users.length === 0;
+  const showEmpty = !isLoading && !error && users.length === 0
 
   return (
     <main className="users-page">
@@ -40,21 +44,10 @@ export function UsersCatalogPage() {
           total={pagination.total}
           visibleCount={users.length}
         />
-        {isLoading && <p className="users-page__status">Loading users...</p>}
-        {error && (
-          <p className="users-page__status users-page__status--error">
-            {error}
-          </p>
-        )}
-        {showEmpty && (
-          <p className="users-page__status">
-            No users found for{" "}
-            {query.search ? `"${query.search}"` : "this page"}.
-          </p>
-        )}
-        {!isLoading && !error && users.length > 0 && (
-          <UsersGrid users={users} />
-        )}
+        {isLoading && <UsersLoadingState />}
+        {error && <UsersErrorState message={error} onRetry={reload} />}
+        {showEmpty && <UsersEmptyState onClear={clearSearch} query={query.search} />}
+        {!isLoading && !error && users.length > 0 && <UsersGrid users={users} />}
         {!error && pagination.totalPages > 1 && (
           <UsersPagination
             currentPage={pagination.page}
@@ -65,5 +58,5 @@ export function UsersCatalogPage() {
         )}
       </section>
     </main>
-  );
+  )
 }
