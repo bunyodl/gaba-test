@@ -1,33 +1,33 @@
-import { Component, type ErrorInfo, type ReactNode } from "react";
-import { AppCrashFallback } from "./AppCrashFallback";
+import { Component, type ErrorInfo, type ReactNode } from 'react'
+import { AppCrashFallback } from './AppCrashFallback'
 
 interface AppErrorBoundaryProps {
-  children: ReactNode;
+  children: ReactNode
 }
 
 interface AppErrorBoundaryState {
-  error: Error | null;
+  error: Error | null
 }
 
 export class AppErrorBoundary extends Component<
   AppErrorBoundaryProps,
   AppErrorBoundaryState
 > {
-  state: AppErrorBoundaryState = { error: null };
+  state: AppErrorBoundaryState = { error: null }
 
   static getDerivedStateFromError(error: Error) {
-    return { error };
+    return { error }
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("Unhandled application error", error, info);
+    console.error('Unhandled application error', error, info)
   }
 
   render() {
     if (this.state.error) {
-      return <AppCrashFallback message={this.state.error.message} />;
+      return <AppCrashFallback message={this.state.error.message} />
     }
 
-    return this.props.children;
+    return this.props.children
   }
 }

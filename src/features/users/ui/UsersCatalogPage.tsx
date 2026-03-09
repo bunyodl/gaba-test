@@ -46,8 +46,12 @@ export function UsersCatalogPage() {
         />
         {isLoading && <UsersLoadingState />}
         {error && <UsersErrorState message={error} onRetry={reload} />}
-        {showEmpty && <UsersEmptyState onClear={clearSearch} query={query.search} />}
-        {!isLoading && !error && users.length > 0 && <UsersGrid users={users} />}
+        {showEmpty && (
+          <UsersEmptyState onClear={clearSearch} query={query.search} />
+        )}
+        {!isLoading && !error && users.length > 0 && (
+          <UsersGrid users={users} />
+        )}
         {!error && pagination.totalPages > 1 && (
           <UsersPagination
             currentPage={pagination.page}

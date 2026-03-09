@@ -1,19 +1,16 @@
-import "./UsersSearchForm.css";
+import './UsersSearchForm.css'
 
 interface UsersSearchFormProps {
-  isLoading: boolean;
-  searchValue: string;
-  onSearchChange: (value: string) => void;
-  onSearchSubmit: () => void;
-  onSearchClear: () => void;
+  isLoading: boolean
+  searchValue: string
+  onSearchChange: (value: string) => void
+  onSearchSubmit: () => void
+  onSearchClear: () => void
 }
 
 export function UsersSearchForm(props: UsersSearchFormProps) {
   return (
-    <form
-      className="users-search"
-      action={props.onSearchSubmit}
-    >
+    <form className="users-search" action={props.onSearchSubmit}>
       <input
         value={props.searchValue}
         onChange={({ currentTarget }) =>
@@ -23,10 +20,7 @@ export function UsersSearchForm(props: UsersSearchFormProps) {
         placeholder="Search users by name"
         type="search"
       />
-      <button
-        disabled={props.isLoading}
-        className="users-search__button"
-      >
+      <button disabled={props.isLoading} className="users-search__button">
         Search
       </button>
       <button
@@ -38,5 +32,5 @@ export function UsersSearchForm(props: UsersSearchFormProps) {
         Clear
       </button>
     </form>
-  );
+  )
 }

@@ -1,7 +1,7 @@
-import "./AppErrorBoundary.css";
+import './AppErrorBoundary.css'
 
 interface AppCrashFallbackProps {
-  message: string;
+  message: string
 }
 
 export function AppCrashFallback(props: AppCrashFallbackProps) {
@@ -14,5 +14,5 @@ export function AppCrashFallback(props: AppCrashFallbackProps) {
         <button onClick={() => window.location.reload()}>Reload app</button>
       </div>
     </main>
-  );
+  )
 }

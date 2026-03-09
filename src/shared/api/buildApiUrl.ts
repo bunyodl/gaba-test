@@ -4,7 +4,7 @@ type QueryValue = number | string | undefined
 
 export function buildApiUrl(
   pathname: string,
-  params: Record<string, QueryValue>,
+  params: Record<string, QueryValue>
 ) {
   const url = new URL(pathname, env.apiUrl)
 

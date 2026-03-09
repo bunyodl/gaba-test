@@ -46,7 +46,7 @@ export function useUsersQueryState(onBeforeChange: () => void) {
       syncUrlQuery(search, page, replace)
       setQuery(getUrlQuery())
     },
-    [onBeforeChange],
+    [onBeforeChange]
   )
 
   const clearSearch = useCallback(() => {
@@ -56,17 +56,17 @@ export function useUsersQueryState(onBeforeChange: () => void) {
 
   const goToPage = useCallback(
     (page: number) => updateQuery(query.search, page),
-    [query.search, updateQuery],
+    [query.search, updateQuery]
   )
 
   const replacePage = useCallback(
     (page: number) => updateQuery(query.search, page, true),
-    [query.search, updateQuery],
+    [query.search, updateQuery]
   )
 
   const submitSearch = useCallback(
     () => updateQuery(searchValue, DEFAULT_USERS_QUERY.page),
-    [searchValue, updateQuery],
+    [searchValue, updateQuery]
   )
 
   return {
