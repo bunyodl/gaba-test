@@ -1,17 +1,39 @@
-import './UsersCatalogPage.css'
-import { useUsersCatalog } from '../model/useUsersCatalog'
-import { UsersCatalogHero } from './UsersCatalogHero'
-import { UsersCatalogSummary } from './UsersCatalogSummary'
-import { UsersGrid } from './UsersGrid'
+import "./UsersCatalogPage.css";
+import { useUsersCatalog } from "../model/useUsersCatalog";
+import { UsersCatalogHero } from "./UsersCatalogHero";
+import { UsersPagination } from "./UsersPagination";
+import { UsersCatalogSummary } from "./UsersCatalogSummary";
+import { UsersGrid } from "./UsersGrid";
+import { UsersSearchForm } from "./UsersSearchForm";
 
 export function UsersCatalogPage() {
-  const { error, isLoading, pagination, users } = useUsersCatalog()
+  const {
+    clearSearch,
+    error,
+    goToPage,
+    isLoading,
+    pagination,
+    query,
+    searchValue,
+    setSearchValue,
+    submitSearch,
+    users,
+  } = useUsersCatalog();
+
+  const showEmpty = !isLoading && !error && users.length === 0;
 
   return (
     <main className="users-page">
       <UsersCatalogHero />
 
       <section className="users-page__panel">
+        <UsersSearchForm
+          isLoading={isLoading}
+          onSearchChange={setSearchValue}
+          onSearchClear={clearSearch}
+          onSearchSubmit={submitSearch}
+          searchValue={searchValue}
+        />
         <UsersCatalogSummary
           limit={pagination.limit}
           page={pagination.page}
@@ -24,8 +46,24 @@ export function UsersCatalogPage() {
             {error}
           </p>
         )}
-        {!isLoading && !error && <UsersGrid users={users} />}
+        {showEmpty && (
+          <p className="users-page__status">
+            No users found for{" "}
+            {query.search ? `"${query.search}"` : "this page"}.
+          </p>
+        )}
+        {!isLoading && !error && users.length > 0 && (
+          <UsersGrid users={users} />
+        )}
+        {!error && pagination.totalPages > 1 && (
+          <UsersPagination
+            currentPage={pagination.page}
+            isLoading={isLoading}
+            onPageChange={goToPage}
+            totalPages={pagination.totalPages}
+          />
+        )}
       </section>
     </main>
-  )
+  );
 }

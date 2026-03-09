@@ -40,4 +40,6 @@
 - Phase 5: completed
 - Phase 6: completed
 - Phase 7: completed
-- Phase 8: next
+- Phase 8: completed
+- Phase 9: completed
+- Phase 10: next
